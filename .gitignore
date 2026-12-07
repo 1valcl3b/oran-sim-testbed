@@ -1,0 +1,10 @@
+/mmwave-LENA-oran/*.txt
+!/mmwave-LENA-oran/CMakeLists.txt
+/mmwave-LENA-oran/*.csv
+/mmwave-LENA-oran/*.log
+/mmwave-LENA-oran/build/
+/mmwave-LENA-oran/cmake-cache/
+/e2sim-kpmv3/e2sim/build/
+*.bak
+__pycache__/
+.env

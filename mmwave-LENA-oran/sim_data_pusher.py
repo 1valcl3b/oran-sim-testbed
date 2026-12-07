@@ -4,7 +4,7 @@ from influxdb import InfluxDBClient
 
 
 def read_and_clear_csv(file_path):
-    with open(file_path, 'r') as file:
+    with open(file_path, 'r', errors='replace') as file:
         lines = file.readlines()
 
     headers = lines[0].strip()
@@ -18,7 +18,7 @@ def read_and_clear_csv(file_path):
     return result
 
 def read_csv(file_path):
-    with open(file_path, 'r') as file:
+    with open(file_path, 'r', errors='replace') as file:
         lines = file.readlines()
 
     headers = lines[0].strip()

@@ -15,6 +15,16 @@ def run_startup_commands():
         log_file = command.split()[1].replace('.py', '.log')  # Create log file based on the script name
         with open(log_file, 'w') as log:
             subprocess.Popen(command, shell=True, stdout=log, stderr=log, executable='/bin/bash')
+def ensure_pusher_running():
+    r = subprocess.run("pgrep -f 'python3 sim_data_pusher.py'", shell=True,
+                       stdout=subprocess.PIPE, universal_newlines=True)
+    if not r.stdout.strip():
+        print("sim_data_pusher.py nao esta rodando, iniciando...")
+        with open('sim_data_pusher.log', 'a') as log:
+            subprocess.Popen('python3 sim_data_pusher.py', shell=True,
+                             stdout=log, stderr=log, executable='/bin/bash')
+
+
 
 
 # Define the request handler
@@ -40,7 +50,8 @@ class BashRequestHandler(BaseHTTPRequestHandler):
                 self.wfile.write(f"Error: Process 'scenario-zero-w' is already running:\n{grep_output}".encode('utf-8'))
                 return
 
-            # Log file for the process
+            # Log file for the proc
+            ensure_pusher_running()
             log_file = 'ns3_run.log'  # Fixed log file name for the process
             with open(log_file, 'w') as log:
                 print(f"Starting process: {post_data}, logging to: {log_file}")

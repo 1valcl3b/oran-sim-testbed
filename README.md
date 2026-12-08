@@ -3,7 +3,7 @@
 Ambiente O-RAN simulado baseado no
 [ns-O-RAN-flexric](https://github.com/Orange-OpenSource/ns-O-RAN-flexric),
 com ns-3/mmWave-LENA, FlexRIC, E2SIM e a GUI RIC-TaaP Studio.
-Testado em Ubuntu 22.04.
+
 
 ## 1. Instalação
 

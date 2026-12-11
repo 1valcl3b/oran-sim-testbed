@@ -124,11 +124,6 @@ Opcional, usar ssh tunelado. Mudar endereço IP
 ssh -N -L 8000:192.168.121.234:8000 -L 3000:192.168.121.234:3000 cleb@192.168.100.17
 ```
 
-Abra a GUI em `http://<IP_DA_VM>:8000`, escolha o cenário e clique em **Start new**.
-
-- Sem FlexRIC: desmarque *Connect to FlexRIC*.
-- Com FlexRIC: marque a opção e use `e2TermIp = <IP_DA_VM>`, o mesmo valor de `NEAR_RIC_IP`. Se forem diferentes, o ns-3 termina com `Connection refused`.
-
 No modo FlexRIC, inicie o xApp depois que o ns-3 conectar ao RIC:
 
 ```bash
